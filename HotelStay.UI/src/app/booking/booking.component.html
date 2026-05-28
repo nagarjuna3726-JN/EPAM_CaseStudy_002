@@ -1,0 +1,55 @@
+<mat-card>
+  <form [formGroup]="form" (ngSubmit)="submit()" aria-label="Booking form">
+    <mat-form-field class="full-width">
+      <mat-label>Passenger name</mat-label>
+      <input matInput formControlName="passengerName" required>
+    </mat-form-field>
+
+    <mat-form-field>
+      <mat-label>Document type</mat-label>
+      <mat-select formControlName="documentType">
+        <mat-option value="Passport">Passport</mat-option>
+        <mat-option value="NationalId">National ID</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field class="full-width">
+      <mat-label>Document number</mat-label>
+      <input matInput formControlName="documentNumber" required>
+    </mat-form-field>
+
+    <mat-form-field class="full-width">
+      <mat-label>Destination</mat-label>
+      <mat-select formControlName="destination" required>
+        <mat-option *ngFor="let destination of destinations" [value]="destination">{{destination}}</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <div class="date-row">
+      <mat-form-field>
+        <mat-label>Check-in</mat-label>
+        <input matInput [matDatepicker]="inPicker" formControlName="checkIn">
+        <mat-datepicker-toggle matSuffix [for]="inPicker"></mat-datepicker-toggle>
+        <mat-datepicker #inPicker></mat-datepicker>
+      </mat-form-field>
+
+      <mat-form-field>
+        <mat-label>Check-out</mat-label>
+        <input matInput [matDatepicker]="outPicker" formControlName="checkOut">
+        <mat-datepicker-toggle matSuffix [for]="outPicker"></mat-datepicker-toggle>
+        <mat-datepicker #outPicker></mat-datepicker>
+      </mat-form-field>
+    </div>
+
+    <button mat-raised-button color="primary" type="submit">Book</button>
+  </form>
+
+  <div *ngIf="confirmation">
+    <h3 *ngIf="confirmation.reference">Booking Confirmed</h3>
+    <p *ngIf="confirmation.reference">Reference: {{confirmation.reference}}</p>
+    <p *ngIf="confirmation.provider">Provider: {{confirmation.provider}}</p>
+    <p *ngIf="confirmation.totalPrice">Total: {{confirmation.totalPrice | currency}}</p>
+    <p *ngIf="confirmation.cancellationPolicy">Cancellation: {{confirmation.cancellationPolicy}}</p>
+    <p *ngIf="confirmation.error">Error: {{confirmation.error}}</p>
+  </div>
+</mat-card>

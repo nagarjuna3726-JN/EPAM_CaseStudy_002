@@ -1,0 +1,14 @@
+version: '3.4'
+services:
+  hotelstay.api:
+    build: .
+    ports:
+      - "5000:5000"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__HotelStaySqlite=Data Source=/data/hotelstay.db
+    volumes:
+      - hotelstay_data:/data
+
+volumes:
+  hotelstay_data:

@@ -1,0 +1,17 @@
+<mat-card>
+  <form [formGroup]="form" (ngSubmit)="check()">
+    <mat-form-field>
+      <mat-label>Booking reference</mat-label>
+      <input matInput formControlName="reference">
+    </mat-form-field>
+    <button mat-raised-button color="primary" type="submit">Check</button>
+  </form>
+
+  <div *ngIf="status">
+    <p>Reference: {{status.reference}}</p>
+    <p>Provider: {{status.provider}}</p>
+    <p>Total: {{status.totalPrice | currency}}</p>
+    <p>Cancellation: {{status.cancellationPolicy}}</p>
+    <p>Status: {{status.status}}</p>
+  </div>
+</mat-card>

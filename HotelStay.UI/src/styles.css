@@ -1,0 +1,7 @@
+@import '@angular/material/prebuilt-themes/indigo-pink.css';
+@import "./styles/theme.css";
+body { font-family: Roboto, Arial, sans-serif; margin:0; }
+mat-card { margin: 16px 0; }
+.full-width { width: 100%; }
+.date-row { display:flex; gap:12px; }
+.room-card { margin-bottom: 12px; }

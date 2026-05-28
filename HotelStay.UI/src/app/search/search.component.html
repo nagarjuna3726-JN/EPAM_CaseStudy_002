@@ -1,0 +1,92 @@
+<section class="search-hero">
+  <div class="hero-copy">
+    <p class="eyebrow">HotelStay search</p>
+    <h1>Discover stays that fit your trip</h1>
+    <p class="hero-text">Compare destinations, dates, and room types with clear pricing and booking details.</p>
+  </div>
+</section>
+
+<form [formGroup]="form" (ngSubmit)="search()" aria-label="Hotel search form" class="search-form">
+  <mat-card class="search-panel">
+    <div class="panel-header">
+      <h2>Search hotels</h2>
+      <p>Use the filters below to find the right stay.</p>
+    </div>
+
+    <mat-form-field appearance="fill" class="full-width">
+      <mat-label>Destination</mat-label>
+      <mat-select formControlName="destination" aria-label="Destination" required>
+        <mat-option *ngFor="let destination of destinations" [value]="destination">{{destination}}</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <div class="date-row">
+      <mat-form-field appearance="fill">
+        <mat-label>Check-in</mat-label>
+        <input matInput [matDatepicker]="inPicker" formControlName="checkIn" aria-label="Check-in date">
+        <mat-datepicker-toggle matSuffix [for]="inPicker"></mat-datepicker-toggle>
+        <mat-datepicker #inPicker></mat-datepicker>
+      </mat-form-field>
+
+      <mat-form-field appearance="fill">
+        <mat-label>Check-out</mat-label>
+        <input matInput [matDatepicker]="outPicker" formControlName="checkOut" aria-label="Check-out date">
+        <mat-datepicker-toggle matSuffix [for]="outPicker"></mat-datepicker-toggle>
+        <mat-datepicker #outPicker></mat-datepicker>
+      </mat-form-field>
+    </div>
+
+    <mat-form-field appearance="fill" class="full-width">
+      <mat-label>Room type (optional)</mat-label>
+      <mat-select formControlName="roomType">
+        <mat-option *ngFor="let r of roomTypes" [value]="r">{{r}}</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <div class="form-actions">
+      <button mat-raised-button color="primary" type="submit">Search available rooms</button>
+    </div>
+  </mat-card>
+</form>
+
+<div *ngIf="loading" class="loading-state">Loading available hotels...</div>
+
+<div class="results" *ngIf="results.length > 0">
+  <div class="results-header">
+    <h2>Available stays</h2>
+    <p>{{results.length}} options ready for booking.</p>
+  </div>
+
+  <div class="results-grid">
+    <mat-card *ngFor="let r of results; let i = index" class="room-card" role="article">
+      <img mat-card-image [src]="getHotelImage(i)" [alt]="'Hotel image for ' + r.providerName" class="room-image">
+      <mat-card-header>
+        <mat-card-title>{{r.roomType}} • {{r.providerName}}</mat-card-title>
+        <mat-card-subtitle>
+          <span class="rating-row">
+            <span class="stars">{{getStarSymbols(r.starRating)}}</span>
+            <span class="rating-label">{{r.starRating || 0}}/5 rating</span>
+          </span>
+        </mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="price-row">
+          <div>
+            <p class="price-label">Per night</p>
+            <p class="price-value">{{r.perNightRate | currency}}</p>
+          </div>
+          <div>
+            <p class="price-label">Total</p>
+            <p class="price-value">{{r.totalPrice | currency}}</p>
+          </div>
+        </div>
+
+        <p class="policy">{{r.cancellationPolicy}}</p>
+        <p class="amenities">Amenities: {{r.amenities?.join(', ')}}</p>
+      </mat-card-content>
+      <mat-card-actions align="end">
+        <button mat-flat-button color="accent" [routerLink]="['/book']" [queryParams]="{provider: r.providerName}">Book this stay</button>
+      </mat-card-actions>
+    </mat-card>
+  </div>
+</div>

@@ -1,0 +1,7 @@
+{
+  "/hotels/**": {
+    "target": "https://localhost:53204",
+    "secure": false,
+    "changeOrigin": true
+  }
+}

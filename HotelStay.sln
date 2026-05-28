@@ -1,0 +1,24 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.4.33210.201
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HotelStay.Api", "HotelStay.Api\HotelStay.Api.csproj", "{2E1E6B4A-8A4F-4B6A-9C2E-4B2F1C9F1A01}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HotelStay.Tests", "HotelStay.Tests\HotelStay.Tests.csproj", "{D7B3C9E2-6A9F-4E4C-A8B8-3C2C9D8E2B02}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{2E1E6B4A-8A4F-4B6A-9C2E-4B2F1C9F1A01}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2E1E6B4A-8A4F-4B6A-9C2E-4B2F1C9F1A01}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2E1E6B4A-8A4F-4B6A-9C2E-4B2F1C9F1A01}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2E1E6B4A-8A4F-4B6A-9C2E-4B2F1C9F1A01}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D7B3C9E2-6A9F-4E4C-A8B8-3C2C9D8E2B02}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D7B3C9E2-6A9F-4E4C-A8B8-3C2C9D8E2B02}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D7B3C9E2-6A9F-4E4C-A8B8-3C2C9D8E2B02}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D7B3C9E2-6A9F-4E4C-A8B8-3C2C9D8E2B02}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
